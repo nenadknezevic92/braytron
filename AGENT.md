@@ -3,6 +3,7 @@
 This file tells the scheduled agent how to add a news article to braytron.cz. Follow it exactly.
 
 ## The site
+- This repository is only for braytron.cz. Never add files for other projects (PostRN, Luxxo CAD assets, games) here.
 - Mission: be the first site to spot the AI tool that can reliably replace Creo or AutoCAD. The homepage tracker (`data/tracker.json`) scores contenders on six capabilities: precise part from text or sketch, editable feature tree, assemblies with constraints, 2D production drawings, work on existing CAD, consistent results.
 - Wider topic: AI tools for 3D modelling, CAD, scanning, CAM, additive manufacturing and simulation (`data/tools.json`).
 - Audience: mechanical engineers, CNC programmers, product designers, makers.
