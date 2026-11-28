@@ -182,7 +182,17 @@ function trackerTable(t, only) {
     </tr>`).join('')}
   </tbody>
 </table>
-</div>`;
+</div>
+<ol class="track-cards">${rows.map(c => `
+  <li${c.publisher ? ' class="own"' : ''}>
+    <div class="tc-head">
+      <h3><a href="/contenders/${c.slug}/">${esc(c.name)}</a>${c.publisher ? '<small>Our publisher\'s tool</small>' : ''}</h3>
+      ${c.unranked ? '<span class="unranked">Not ranked</span>' : `<span class="score"><b>${pts(c)}</b>/${max}</span>`}
+    </div>
+    ${c.unranked ? '' : `<span class="bar"><i style="width:${Math.round(pts(c) / max * 100)}%"></i></span>`}
+    <dl>${caps.map(cap => `<div><dt>${esc(cap.name)}</dt><dd>${mark(c.cells[cap.id])}</dd></div>`).join('')}</dl>
+  </li>`).join('')}
+</ol>`;
 }
 
 function loadPages(tracker) {

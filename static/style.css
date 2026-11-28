@@ -227,3 +227,25 @@ time { color: var(--slate); font-size: var(--step--1); font-weight: 500; }
 .also span { color: var(--slate); font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .changes li { grid-template-columns: 1fr; gap: .1rem; } .masthead nav { gap: .9rem; font-size: .95rem; } }
 .unranked { color: var(--slate); font-size: .85rem; font-weight: 600; }
+
+/* Tracker on phones: one card per contender, all six capabilities visible */
+.track-cards { display: none; list-style: none; margin: 0; padding: 0; }
+.track-cards > li { padding: 1.1rem 0 1.2rem; border-top: 1px solid var(--rule); }
+.track-cards > li:first-child { border-top: 2px solid var(--ink); }
+.track-cards > li.own { background: var(--dykem-wash); margin: 0 -.9rem; padding-left: .9rem; padding-right: .9rem; border-radius: 4px; border-top-color: transparent; }
+.tc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.tc-head h3 { margin: 0; font-size: var(--step-0); line-height: 1.3; font-weight: 700; }
+.tc-head h3 a { color: var(--ink); text-decoration-color: var(--rule); }
+.tc-head small { display: block; color: var(--dykem); font-weight: 500; font-size: .8rem; margin-top: .15rem; }
+.tc-head .score { white-space: nowrap; }
+.track-cards .bar { margin: .5rem 0 .8rem; }
+.track-cards dl { margin: .6rem 0 0; display: grid; gap: .65rem; }
+.track-cards dl > div { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); gap: .8rem; }
+.track-cards dt { font-size: .85rem; color: var(--slate); line-height: 1.35; }
+.track-cards dd { margin: 0; font-size: .9rem; }
+.track-cards dd:has(.mk-unverified) .st, .track-cards dd:has(.mk-untested) .st, .track-cards dd:has(.mk-no) .st { color: var(--slate); font-weight: 500; }
+@media (max-width: 700px) {
+  .track-wrap { display: none; }
+  .track-cards { display: block; }
+  .masthead nav a { display: inline-block; padding: .65rem 0; }
+}
