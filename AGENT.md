@@ -14,6 +14,18 @@ The agent runs once a week and publishes exactly one article. One strong, well-s
 
 Do not edit `data/benchmark.json`. Benchmark results are entered only from tests the site owner ran himself.
 
+## Weekly new-contender check (do this every run, before writing)
+The tracker must stay consistent and current. Every week, actively look for an AI tool that is not yet in `data/tracker.json` and could beat the contenders already listed:
+- Search for new launches and releases: "text to CAD", "AI CAD", "AI CAD agent", "AI parametric CAD", "AI engineering drawings", "AI mechanical design", "Creo AI", "AutoCAD AI", "SolidWorks AI", plus trade press (engineering.com, develop3d, Design News, 3dprint.com, TCT) and Product Hunt / Hacker News for the past 7 days.
+- For each serious candidate, score it on the six capabilities with the same rules and sources as everyone else.
+- Add it if its score is at least as high as the lowest-scoring ranked contender and it has at least one `yes` backed by a source you opened. Give it a unique lowercase `slug`, a one-sentence `summary`, and add a `changes` entry.
+- Keep at most 8 ranked contenders. If adding one goes over 8, remove the lowest-scoring ranked contender and say so in the `changes` entry.
+- If a listed contender ships something new, update its cells the same way.
+- If you found nothing better this week, change nothing in the tracker and say so in your final summary.
+
+## Luxxo CAD (publisher's tool)
+Luxxo CAD has `"unranked": true` and `"publisher": true`. It is always shown last, never ranked, and never removed. Do not change its entry, its flags or its cells; only the site owner updates them. Never count it as "the lowest-scoring contender".
+
 ## Each run
 1. Read the 5 newest files in `content/posts/` so you don't repeat a topic or a story.
 2. Research news from roughly the last 7 days with web search. Start with the tracker: search each contender in `data/tracker.json` for new releases, plus searches for new AI CAD tools, "text to CAD", "AI CAD agent", "AI drawing generation", "AI Creo", "AI AutoCAD", PTC Creo AI Assistant and Autodesk Assistant updates. Then cover the wider areas (scan-to-CAD, AI CAM, simulation, additive) only if the tracker had no news. Prefer original sources: company announcements, trade press (engineering.com, develop3d, 3dprint.com, Design News, MMS, All3DP, TCT, VoxelMatters), research papers.
@@ -38,10 +50,10 @@ Paragraphs. Link each factual claim to its source with [text](https://...).
 5. Update `data/tracker.json` when the evidence changes:
    - Statuses: `yes` (shipped and documented, or shown in an independent test), `partial` (exists with clear limits), `planned` (announced, not shipped), `unverified` (no evidence found), `no` (not offered). Every `yes` and `partial` must have a `source` URL you opened.
    - Never set `consistent` to anything but `untested`; only the site owner's benchmark scores it.
-   - Add a new contender only if it ships at least one capability as `yes` with a source. Keep at most 10 contenders.
+   - New contenders: follow the weekly new-contender check above.
    - Update the `incumbents` texts when PTC or Autodesk ship AI that changes them.
    - Whenever a status changes or a contender is added, add one entry at the top of `changes`: `{"date": "YYYY-MM-DD", "text": "Zoo: assemblies with constraints moved from Partly to Yes after the v2 release."}` (one plain sentence, may include one [link](https://...)). New contenders need a unique lowercase `slug`; this creates their page at /contenders/<slug>/.
-   - Set `"updated"` to today's date whenever you change the file. Never change the Luxxo CAD entry beyond what the owner gives you.
+   - Set `"updated"` to today's date whenever you change the file. Never change the Luxxo CAD entry.
 6. Update `data/tools.json` only when needed:
    - Add a tool only if it is notable (major vendor, real customers, or wide coverage) and fits a category. Keep each category at 8 tools or fewer; to add one to a full category, remove the weakest.
    - Ratings: 1 = Early (beta, research, just launched), 2 = Usable (saves time, needs checking), 3 = Proven (widely used in production).

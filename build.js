@@ -155,7 +155,8 @@ function loadTracker() {
   t.max = caps.length * 2;
   (t.changes || []).forEach((ch, i) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(ch.date || '') || !ch.text) fail(`tracker.json changes #${i}: needs date YYYY-MM-DD and text`); });
   t.changes = (t.changes || []).sort((a, b) => b.date.localeCompare(a.date));
-  t.candidates.sort((a, b) => b.points - a.points);
+  t.candidates.sort((a, b) => (a.unranked ? 1 : 0) - (b.unranked ? 1 : 0) || (a.unranked ? 0 : b.points - a.points));
+  t.ranked = t.candidates.filter(c => !c.unranked);
   return t;
 }
 
@@ -163,7 +164,7 @@ function trackerTable(t, only) {
   const caps = only ? t.capabilities.filter(c => only.includes(c.id)) : t.capabilities;
   const pts = (c) => caps.reduce((s2, cap) => s2 + t.statuses[c.cells[cap.id].status].points, 0);
   const max = caps.length * 2;
-  const rows = [...t.candidates].sort((a, b) => pts(b) - pts(a));
+  const rows = [...t.candidates].sort((a, b) => (a.unranked ? 1 : 0) - (b.unranked ? 1 : 0) || (a.unranked ? 0 : pts(b) - pts(a)));
   const mark = (cell) => {
     const st = t.statuses[cell.status];
     const inner = `<span class="mk mk-${cell.status}" aria-hidden="true"></span><span class="st">${esc(st.label)}</span>${cell.note ? `<span class="nt">${esc(cell.note)}</span>` : ''}`;
@@ -175,8 +176,8 @@ function trackerTable(t, only) {
   <thead><tr><th scope="col" class="c-tool">Contender</th><th scope="col" class="c-score">Score</th>${caps.map(c => `<th scope="col" title="${esc(c.why)}">${esc(c.name)}</th>`).join('')}</tr></thead>
   <tbody>${rows.map(c => `
     <tr${c.publisher ? ' class="own"' : ''}>
-      <th scope="row" class="c-tool"><a href="/contenders/${c.slug}/">${esc(c.name)}</a>${c.publisher ? '<small>From our publisher</small>' : ''}</th>
-      <td class="c-score"><span class="score"><b>${pts(c)}</b>/${max}</span><span class="bar"><i style="width:${Math.round(pts(c) / max * 100)}%"></i></span></td>
+      <th scope="row" class="c-tool"><a href="/contenders/${c.slug}/">${esc(c.name)}</a>${c.publisher ? '<small>Our publisher\'s tool</small>' : ''}</th>
+      <td class="c-score">${c.unranked ? '<span class="unranked">Not ranked</span>' : `<span class="score"><b>${pts(c)}</b>/${max}</span><span class="bar"><i style="width:${Math.round(pts(c) / max * 100)}%"></i></span>`}</td>
       ${caps.map(cap => `<td>${mark(c.cells[cap.id])}</td>`).join('')}
     </tr>`).join('')}
   </tbody>
@@ -361,7 +362,7 @@ function build() {
   fs.mkdirSync(DIST, { recursive: true });
 
   const latest = posts[0];
-  const leader = tracker.candidates[0];
+  const leader = tracker.ranked[0];
   const home = `
 <section class="hero">
   <h1>Which AI will replace Creo and AutoCAD first?</h1>
@@ -373,7 +374,7 @@ function build() {
     <p>The closest is <strong>${esc(leader.name)}</strong> with ${leader.points} of ${tracker.max} points. The pieces exist, but in different tools: parts in one, drawings in another, existing models in a third. The first tool that combines them reliably wins. Updated ${fmtDate(tracker.updated)}.</p>
   </div>
   ${trackerTable(tracker)}
-  <p class="legend">Scoring: Yes = 2 points, Partly = 1, everything else 0. Every Yes and Partly links to its source. Consistency is only scored from our own <a href="/about/#tracker">hands-on tests</a>.</p>
+  <p class="legend">Scoring: Yes = 2 points, Partly = 1, everything else 0. Every Yes and Partly links to its source. Consistency is only scored from our own <a href="/about/#tracker">hands-on tests</a>. Luxxo CAD is made by Braytron's publisher, so it is listed with what it can do but is never ranked.</p>
   ${tracker.changes.length ? `<div class="recent"><h3>Latest tracker changes</h3>${changeList(tracker.changes, 3)}</div>` : ''}
   <p class="deep">Read the full breakdown for <a href="/ai-alternative-to-creo/">Creo users</a> and <a href="/ai-alternative-to-autocad/">AutoCAD users</a>.</p>
   <dl class="caps">${tracker.capabilities.map(c => `<div><dt>${esc(c.name)}</dt><dd>${esc(c.why)}</dd></div>`).join('')}</dl>
@@ -405,7 +406,7 @@ ${latest ? `
     title: '', description: SITE.description, canonical: '/', body: home, current: 'home',
     jsonld: [
       { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, description: SITE.description, publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.publisherUrl } },
-      { '@context': 'https://schema.org', '@type': 'ItemList', name: 'AI contenders to replace Creo and AutoCAD', itemListElement: tracker.candidates.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: t.url })) }
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: 'AI contenders to replace Creo and AutoCAD', itemListElement: tracker.ranked.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: t.url })) }
     ]
   }));
 
@@ -460,7 +461,7 @@ ${latest ? `
     <h2 id="process">How it is updated</h2>
     <p>Every week new launches and updates are researched from public sources, with the help of AI, and the tracker is updated when something moves. Each claim links to where it came from, so you can check it yourself. The hands-on benchmark tests are run by a mechanical engineer with 17 years of design experience.</p>
     <h2 id="publisher">Who is behind it</h2>
-    <p>Braytron is published by <a href="${SITE.publisherUrl}">${SITE.publisher}</a> in Bratislava, Slovakia. We also make <a href="https://luxxo.sk/ai-cad/">Luxxo CAD</a>, which appears in the tracker and is always marked as ours and scored by the same rules. Corrections and tool suggestions: <a href="mailto:info@luxxo.sk">info@luxxo.sk</a>.</p>
+    <p>Braytron is published by <a href="${SITE.publisherUrl}">${SITE.publisher}</a> in Bratislava, Slovakia. We also make <a href="https://luxxo.sk/ai-cad/">Luxxo CAD</a>, which appears in the tracker, is always marked as ours, is described by the same rules, and is never ranked. Corrections and tool suggestions: <a href="mailto:info@luxxo.sk">info@luxxo.sk</a>.</p>
   </div>
 </article>`
   }));
@@ -490,10 +491,10 @@ ${latest ? `
   }
 
   tracker.candidates.forEach((c, rank) => {
-    const others = tracker.candidates.filter(o => o !== c).slice(0, 3);
+    const others = tracker.ranked.filter(o => o !== c).slice(0, 3);
     write(`contenders/${c.slug}/index.html`, layout({
       title: `${c.name}: can it replace Creo or AutoCAD?`, canonical: `/contenders/${c.slug}/`, current: 'home',
-      description: `${c.name} scores ${c.points} of ${tracker.max} in our AI CAD replacement tracker. What it can and cannot do yet, with sources.`.slice(0, 165),
+      description: (c.unranked ? `${c.name} in our AI CAD replacement tracker: what it can and cannot do yet, with sources. Listed, not ranked.` : `${c.name} scores ${c.points} of ${tracker.max} in our AI CAD replacement tracker. What it can and cannot do yet, with sources.`).slice(0, 165),
       jsonld: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: c.name, url: c.url, applicationCategory: 'DesignApplication', description: c.summary },
       body: `
 <article class="post contender">
@@ -501,9 +502,9 @@ ${latest ? `
     <time datetime="${tracker.updated}">Updated ${fmtDate(tracker.updated)}</time>
     <h1>${esc(c.name)}</h1>
     <p class="lede">${esc(c.summary)}</p>
-    ${c.publisher ? '<p class="pubnote">Made by Braytron\'s publisher. Scored by the same rules as every other tool.</p>' : ''}
+    ${c.publisher ? '<p class="pubnote">Not ranked. Made by Braytron\'s publisher, so it is listed with what it can do, described by the same rules as every other tool, while the ranking covers independent tools only.</p>' : ''}
   </header>
-  <div class="bigscore"><span><b>${c.points}</b>/${tracker.max}</span><span class="bar"><i style="width:${Math.round(c.points / tracker.max * 100)}%"></i></span><p>Rank ${rank + 1} of ${tracker.candidates.length} in the replacement tracker.</p></div>
+  ${c.unranked ? '' : `<div class="bigscore"><span><b>${c.points}</b>/${tracker.max}</span><span class="bar"><i style="width:${Math.round(c.points / tracker.max * 100)}%"></i></span><p>Rank ${tracker.ranked.indexOf(c) + 1} of ${tracker.ranked.length} in the replacement tracker.</p></div>`}
   <ul class="capcheck">${tracker.capabilities.map(cap => { const cell = c.cells[cap.id]; return `
     <li>
       <span class="mk mk-${cell.status}" aria-hidden="true"></span>

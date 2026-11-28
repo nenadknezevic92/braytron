@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-25",
+  "updated": "2026-11-28",
   "capabilities": [
     {
       "id": "create",
@@ -226,29 +226,38 @@
       "name": "Luxxo CAD",
       "url": "https://luxxo.sk/ai-cad/",
       "publisher": true,
-      "summary": "Text and sketch to 3D CAD, free on the web and Android. Made by Braytron's publisher and scored by the same rules.",
+      "summary": "Text and sketch to parametric parts, assemblies, workshop drawings and DXF, free on the web and Android.",
       "cells": {
         "create": {
           "status": "yes",
-          "note": "Text and sketch input",
-          "source": "https://cad.luxxo.sk"
+          "note": "A flange, a gear and an enclosure from our benchmark came out correct on the first prompt",
+          "source": "https://luxxo.sk/ai-cad/"
         },
         "tree": {
-          "status": "unverified"
+          "status": "partial",
+          "note": "Named parameters rebuild the model; exported STEP has no feature history, native Creo is on the roadmap",
+          "source": "https://luxxo.sk/ai-cad/"
         },
         "assembly": {
-          "status": "unverified"
+          "status": "partial",
+          "note": "Multi-part assemblies with exploded view and parts list; no mates documented",
+          "source": "https://luxxo.sk/ai-cad/"
         },
         "drawings": {
-          "status": "unverified"
+          "status": "yes",
+          "note": "A3 and A4 drawings with sections, tolerances, weld symbols and parts list, plus 1:1 DXF",
+          "source": "https://luxxo.sk/ai-cad/"
         },
         "existing": {
-          "status": "unverified"
+          "status": "partial",
+          "note": "Uploaded STEP files get drawings and a measured report, but are not edited by the AI",
+          "source": "https://luxxo.sk/ai-cad/"
         },
         "consistent": {
           "status": "untested"
         }
-      }
+      },
+      "unranked": true
     }
   ],
   "incumbents": [
@@ -264,6 +273,10 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-11-28",
+      "text": "Luxxo CAD capabilities updated after hands-on tests. As our publisher's own tool it stays listed but is not ranked."
+    },
     {
       "date": "2026-11-25",
       "text": "Tracker launched with six contenders. Zoo leads with 6 of 12 points; no tool covers all six capabilities."
