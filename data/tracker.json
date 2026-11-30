@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-30",
   "capabilities": [
     {
       "id": "create",
@@ -134,7 +134,7 @@
       "slug": "autodesk-fusion-ai",
       "name": "Autodesk Fusion AI",
       "url": "https://www.autodesk.com/products/fusion-360/overview",
-      "summary": "AI features inside a full parametric CAD system. Already automates drawings; text to CAD is useful for concepts.",
+      "summary": "AI features inside a full parametric CAD system. Already automates drawings and now rebuilds feature history on imported parts; text to CAD is useful for concepts.",
       "cells": {
         "create": {
           "status": "partial",
@@ -142,10 +142,14 @@
           "source": "https://www.getleo.ai/blog/best-text-to-cad-tools-2026"
         },
         "tree": {
-          "status": "unverified"
+          "status": "yes",
+          "note": "Autodesk Assistant turns plain-language requests into Fusion operations and keeps the parametric timeline",
+          "source": "https://www.autodesk.com/products/fusion-360/blog/autodesk-assistant-enters-a-new-era/"
         },
         "assembly": {
-          "status": "unverified"
+          "status": "planned",
+          "note": "AutoAssemble announced at AU 2026, still in development",
+          "source": "https://www.autodesk.com/products/fusion-360/blog/ai-powered-workflows-coming-to-autodesk-fusion/"
         },
         "drawings": {
           "status": "yes",
@@ -153,7 +157,9 @@
           "source": "https://www.autodesk.com/products/fusion-360/blog/ai-drawing-automation-in-autodesk-fusion-revolutionizing-the-design-process/"
         },
         "existing": {
-          "status": "unverified"
+          "status": "partial",
+          "note": "Auto Timeline (October 2026 release) rebuilds extrudes, revolves, holes, fillets, chamfers and basic sweeps on imported geometry; meant for quick edits, not full rebuilds",
+          "source": "https://www.autodesk.com/products/fusion-360/blog/top-5-features-october-2026-fusion-update/"
         },
         "consistent": {
           "status": "untested"
@@ -222,6 +228,42 @@
       }
     },
     {
+      "slug": "solidcraft",
+      "name": "SolidCraft",
+      "url": "https://github.com/tangency-labs/solidcraft",
+      "summary": "Open-source parametric CAD that AI agents drive through an MCP server, with a real feature timeline and assemblies; drawings are not in the app yet.",
+      "cells": {
+        "create": {
+          "status": "partial",
+          "note": "Your own AI agent builds the part feature by feature through MCP; no built-in model, accuracy depends on the agent",
+          "source": "https://github.com/tangency-labs/solidcraft/blob/main/docs/mcp.md"
+        },
+        "tree": {
+          "status": "yes",
+          "note": "Editable parametric timeline with parameters, expressions and configurations",
+          "source": "https://github.com/tangency-labs/solidcraft/blob/main/README.md"
+        },
+        "assembly": {
+          "status": "partial",
+          "note": "Components, joints and motion studies work; placement rules and linked sub-assemblies still in progress",
+          "source": "https://github.com/tangency-labs/solidcraft/blob/main/ROADMAP.md"
+        },
+        "drawings": {
+          "status": "planned",
+          "note": "Drawings milestone in progress (3 of 21 pieces as of 25 October); only current-view DXF export today",
+          "source": "https://github.com/tangency-labs/solidcraft/blob/main/ROADMAP.md"
+        },
+        "existing": {
+          "status": "partial",
+          "note": "Opens STEP and IGES parts and assemblies as components; imported geometry has no feature history",
+          "source": "https://github.com/tangency-labs/solidcraft/blob/main/docs/step-import.md"
+        },
+        "consistent": {
+          "status": "untested"
+        }
+      }
+    },
+    {
       "slug": "luxxo-cad",
       "name": "Luxxo CAD",
       "url": "https://luxxo.sk/ai-cad/",
@@ -273,6 +315,14 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-11-30",
+      "text": "SolidCraft added at 5 of 12 points: open-source parametric CAD that AI agents drive through MCP, with a feature timeline and assemblies but no drawings yet."
+    },
+    {
+      "date": "2026-11-30",
+      "text": "Autodesk Fusion AI: work on existing CAD moved to Partly after [Auto Timeline](https://www.autodesk.com/products/fusion-360/blog/top-5-features-october-2026-fusion-update/) shipped, feature tree moved to Yes, and assemblies set to Planned; it now ties Zoo at 6 points."
+    },
     {
       "date": "2026-11-28",
       "text": "Luxxo CAD capabilities updated after hands-on tests. As our publisher's own tool it stays listed but is not ranked."

@@ -23,7 +23,7 @@ Creo is used to design products that get manufactured: parametric parts, large a
 
 **Adam** creates parametric concept parts quickly and lets you edit them, but has not shown assemblies or drawings.
 
-**Fusion's AI features** sit inside a complete parametric CAD system and already automate drawings, which shows how the incumbents can catch up: the AI does not have to replace the CAD system if it becomes the CAD system.
+**Fusion's AI features** sit inside a complete parametric CAD system and already automate drawings. Since October, Auto Timeline also rebuilds simple features on imported parts. That shows how the incumbents can catch up: the AI does not have to replace the CAD system if it becomes the CAD system.
 
 ## What PTC is doing inside Creo
 

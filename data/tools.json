@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-11-30",
   "categories": [
     {
       "id": "text-to-3d",
@@ -104,10 +104,10 @@
       "name": "Autodesk Fusion AI features",
       "category": "ai-cad",
       "url": "https://www.autodesk.com/products/fusion-360/overview",
-      "what": "AI assistance built into Fusion, named alongside Zoo as the most useful text-to-CAD option for engineers.",
+      "what": "AI built into Fusion: Autodesk Assistant runs modelling commands from plain language, and Auto Timeline rebuilds features on imported parts.",
       "bestFor": "Teams already working in Fusion",
       "readiness": 2,
-      "source": "https://www.getleo.ai/blog/best-text-to-cad-tools-2026"
+      "source": "https://www.autodesk.com/products/fusion-360/blog/top-5-features-october-2026-fusion-update/"
     },
     {
       "name": "Luxxo CAD",
