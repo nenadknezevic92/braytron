@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "capabilities": [
     {
       "id": "create",
@@ -158,8 +158,8 @@
         },
         "existing": {
           "status": "partial",
-          "note": "Auto Timeline (October 2026 release) rebuilds extrudes, revolves, holes, fillets, chamfers and basic sweeps on imported geometry; meant for quick edits, not full rebuilds",
-          "source": "https://www.autodesk.com/products/fusion-360/blog/top-5-features-october-2026-fusion-update/"
+          "note": "AutoTimeline rebuilds features on imported geometry; the November 2026 update added lofts, shells, patterns, mirrors and spline sweeps, but it is still a Technology Preview for Design Extension customers",
+          "source": "https://www.autodesk.com/products/fusion-360/blog/november-2026-product-update-whats-new/"
         },
         "consistent": {
           "status": "untested"
@@ -264,6 +264,42 @@
       }
     },
     {
+      "slug": "leo-ai",
+      "name": "Leo AI",
+      "url": "https://www.getleo.ai",
+      "summary": "An AI assistant that plugs into SolidWorks, Creo, Inventor and Onshape and, by its own documentation, builds parts, assemblies and drawings natively there; no independent test yet.",
+      "cells": {
+        "create": {
+          "status": "partial",
+          "note": "Vendor says it generates parts and assemblies from text, images and drawings; access is by demo only and we found no independent test",
+          "source": "https://www.getleo.ai/faq"
+        },
+        "tree": {
+          "status": "yes",
+          "note": "Documented as rebuilding models natively in SolidWorks, Creo, Inventor and Onshape with an editable feature tree",
+          "source": "https://www.getleo.ai/faq"
+        },
+        "assembly": {
+          "status": "partial",
+          "note": "Generates multi-part assemblies; mates and constraints are not documented",
+          "source": "https://www.getleo.ai/faq"
+        },
+        "drawings": {
+          "status": "yes",
+          "note": "Documented: dimensioned 2D drawings with GD&T and tolerances from your 3D model; vendor claim, not independently tested",
+          "source": "https://www.getleo.ai/faq"
+        },
+        "existing": {
+          "status": "partial",
+          "note": "Add-in edits the open model in place; integration depth varies by CAD system, per the vendor",
+          "source": "https://www.getleo.ai/faq"
+        },
+        "consistent": {
+          "status": "untested"
+        }
+      }
+    },
+    {
       "slug": "luxxo-cad",
       "name": "Luxxo CAD",
       "url": "https://luxxo.sk/ai-cad/",
@@ -305,8 +341,8 @@
   "incumbents": [
     {
       "name": "PTC Creo",
-      "text": "Creo 13, released in June 2026, added the Creo AI Assistant: a chat inside Creo that gives best-practice guidance and troubleshooting. A beta reads the open 3D model to flag design issues and check compliance. It helps you use Creo; it does not model for you yet.",
-      "source": "https://www.ptc.com/en/news/2026/ptc-brings-ai-powered-guidance-to-the-design-environment-with-creo-13"
+      "text": "Creo 13 (June 2026) added the Creo AI Assistant for guidance and troubleshooting. Creo 2027, announced at PTC NEXT on 1 December 2026, makes the assistant read the model, suggest sketch constraints and place common fasteners with their constraints. PTC gave no release date, and it still does not model parts for you.",
+      "source": "https://www.ptc.com/en/news/2026/ptc-advances-the-future-of-ai-driven-product-design-at-ptc-next"
     },
     {
       "name": "Autodesk AutoCAD",
@@ -315,6 +351,10 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-07",
+      "text": "Leo AI added at 7 of 12 points, the highest ranked score, based on its own [documentation](https://www.getleo.ai/faq) of native feature trees and drawings in existing CAD systems; no independent test yet."
+    },
     {
       "date": "2026-11-30",
       "text": "SolidCraft added at 5 of 12 points: open-source parametric CAD that AI agents drive through MCP, with a feature timeline and assemblies but no drawings yet."

@@ -4,7 +4,7 @@ description: What a Creo user needs from an AI replacement, which tools come clo
 focus: create, tree, assembly, drawings, existing, consistent
 ---
 
-Short answer: not yet, but this is where the race is most interesting. AI tools can now create real parametric solids, not just meshes, and one of them already has an editable feature tree. What they still lack is everything around the single part.
+Short answer: not yet, but this is where the race is most interesting. AI tools can now create real parametric solids, not just meshes, and several now keep an editable feature tree. What they still lack is everything around the single part.
 
 ## What replacing Creo really means
 
@@ -19,7 +19,9 @@ Creo is used to design products that get manufactured: parametric parts, large a
 
 ## How close the AI tools are
 
-**Zoo** is the closest. Its Text-to-CAD and Zookeeper agent produce parametric B-rep parts with a full feature tree, written as code you can edit. Assemblies exist but reliable mates are still on its roadmap, and converting existing Creo files is offered to enterprise pilots rather than to everyone.
+**Zoo** is the closest proven option. Its Text-to-CAD and Zookeeper agent produce parametric B-rep parts with a full feature tree, written as code you can edit. Assemblies exist but reliable mates are still on its roadmap, and converting existing Creo files is offered to enterprise pilots rather than to everyone.
+
+**Leo AI** plugs into Creo, SolidWorks, Inventor and Onshape. Its own documentation says it builds native parts with a feature tree, assemblies and dimensioned drawings, which gives it the highest score on our tracker, but no independent test has confirmed that yet.
 
 **Adam** creates parametric concept parts quickly and lets you edit them, but has not shown assemblies or drawings.
 
@@ -27,7 +29,7 @@ Creo is used to design products that get manufactured: parametric parts, large a
 
 ## What PTC is doing inside Creo
 
-Creo 13, released in June 2026, added the Creo AI Assistant: a chat that gives best-practice guidance and troubleshooting, plus a beta that reads the open model to flag design issues. It makes Creo easier to use. It does not yet model, assemble or draw for you.
+Creo 13, released in June 2026, added the Creo AI Assistant: a chat that gives best-practice guidance and troubleshooting, plus a beta that reads the open model to flag design issues. Creo 2027, announced in December 2026 without a release date, lets the assistant read the model, suggest sketch constraints and place common fasteners with their constraints. That would be the first modelling work Creo's AI does for you; it still would not create parts or drawings.
 
 ## What to use today
 
