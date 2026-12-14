@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "categories": [
     {
       "id": "text-to-3d",
@@ -136,6 +136,15 @@
       "bestFor": "Engineering teams with a PDM vault and a mainstream CAD system",
       "readiness": 2,
       "source": "https://www.getleo.ai/faq"
+    },
+    {
+      "name": "MecAgent",
+      "category": "ai-cad",
+      "url": "https://mecagent.com",
+      "what": "AI agent that runs inside SolidWorks and Inventor: models parts from text or images, converts STEP to SLDPRT with a feature tree, and drafts drawings.",
+      "bestFor": "SolidWorks and Inventor users who want the AI to work in their own CAD files",
+      "readiness": 1,
+      "source": "https://develop3d.com/cad/mecagent-targets-complex-cad-tasks-with-gpt-6-astra-powered-v2/"
     },
     {
       "name": "Backflip AI",

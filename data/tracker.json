@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "capabilities": [
     {
       "id": "create",
@@ -300,6 +300,42 @@
       }
     },
     {
+      "slug": "mecagent",
+      "name": "MecAgent",
+      "url": "https://mecagent.com",
+      "summary": "An AI agent that works inside an open SolidWorks or Inventor session, modelling parts, converting STEP files to features and drafting drawings; vendor claims, no independent test yet.",
+      "cells": {
+        "create": {
+          "status": "partial",
+          "note": "Text-to-CAD and image-to-CAD inside SolidWorks, shown in a vendor demo; we found no independent accuracy test",
+          "source": "https://develop3d.com/cad/mecagent-targets-complex-cad-tasks-with-gpt-6-astra-powered-v2/"
+        },
+        "tree": {
+          "status": "yes",
+          "note": "Builds features directly in the SolidWorks feature tree, and rebuilds a feature tree when converting STEP to SLDPRT",
+          "source": "https://develop3d.com/cad/mecagent-targets-complex-cad-tasks-with-gpt-6-astra-powered-v2/"
+        },
+        "assembly": {
+          "status": "partial",
+          "note": "Adds parts to assemblies and creates motion; mates are not documented",
+          "source": "https://develop3d.com/cad/mecagent-targets-complex-cad-tasks-with-gpt-6-astra-powered-v2/"
+        },
+        "drawings": {
+          "status": "yes",
+          "note": "CAD-to-Drawing runs as a background task in SolidWorks; vendor-documented, not independently tested",
+          "source": "https://mecagent.com/release"
+        },
+        "existing": {
+          "status": "partial",
+          "note": "Works in the open file and converts STEP to SLDPRT with a reconstructed feature tree; no independent test of conversion quality",
+          "source": "https://develop3d.com/cad/mecagent-targets-complex-cad-tasks-with-gpt-6-astra-powered-v2/"
+        },
+        "consistent": {
+          "status": "untested"
+        }
+      }
+    },
+    {
       "slug": "luxxo-cad",
       "name": "Luxxo CAD",
       "url": "https://luxxo.sk/ai-cad/",
@@ -351,6 +387,10 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-14",
+      "text": "MecAgent added at 7 of 12 points, tying Leo AI, based on [DEVELOP3D's report](https://develop3d.com/cad/mecagent-targets-complex-cad-tasks-with-gpt-6-astra-powered-v2/) and its own release notes; it models, converts STEP files and drafts drawings inside SolidWorks, with no independent test yet."
+    },
     {
       "date": "2026-12-07",
       "text": "Leo AI added at 7 of 12 points, the highest ranked score, based on its own [documentation](https://www.getleo.ai/faq) of native feature trees and drawings in existing CAD systems; no independent test yet."
