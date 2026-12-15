@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "capabilities": [
     {
       "id": "create",
@@ -103,11 +103,12 @@
       "slug": "backflip-ai",
       "name": "Backflip AI",
       "url": "https://www.backflip.ai",
-      "summary": "Turns scans and STL meshes into parametric CAD with a feature tree. Strong on existing parts, not a design tool from scratch.",
+      "summary": "Turns scans, STL meshes, photos and dimensioned 2D drawings into parametric CAD with a feature tree. Strong on existing parts, not a design tool from a text description.",
       "cells": {
         "create": {
-          "status": "no",
-          "note": "Starts from a mesh or scan, not a description"
+          "status": "partial",
+          "note": "Builds a parametric part from a dimensioned 2D drawing or a phone photo, but not from a text description",
+          "source": "https://develop3d.com/cad/backflip-converse-2d-engineering-drawings-directly-into-cad/"
         },
         "tree": {
           "status": "yes",
@@ -169,8 +170,8 @@
     {
       "slug": "adam",
       "name": "Adam",
-      "url": "https://adamcad.com",
-      "summary": "Text to 3D with part editing and parameters. Fast for concepts and prototypes.",
+      "url": "https://adam.new",
+      "summary": "AI copilot inside Onshape and Fusion that reads your existing feature tree and edits it from prompts; also generates new parts from text.",
       "cells": {
         "create": {
           "status": "yes",
@@ -178,9 +179,9 @@
           "source": "https://www.rapiddirect.com/blog/best-ai-cad-tools-review/"
         },
         "tree": {
-          "status": "partial",
-          "note": "Part editing and parameters",
-          "source": "https://www.myarchitectai.com/blog/ai-cad"
+          "status": "yes",
+          "note": "Edits the native feature tree in Onshape and Fusion, merges duplicate features and adds parameters",
+          "source": "https://adam.new/copilot"
         },
         "assembly": {
           "status": "unverified"
@@ -189,7 +190,9 @@
           "status": "unverified"
         },
         "existing": {
-          "status": "unverified"
+          "status": "yes",
+          "note": "Works on parts you already have, reading and editing their existing features",
+          "source": "https://www.producthunt.com/products/adam-cad-copilot"
         },
         "consistent": {
           "status": "untested"
@@ -363,9 +366,8 @@
           "source": "https://luxxo.sk/ai-cad/"
         },
         "existing": {
-          "status": "partial",
-          "note": "Uploaded STEP files get drawings and a measured report, but are not edited by the AI",
-          "source": "https://luxxo.sk/ai-cad/"
+          "status": "unverified",
+          "note": "STEP upload worked in our hands-on test, but luxxo.sk no longer documents it, so it is not counted until it does"
         },
         "consistent": {
           "status": "untested"
@@ -387,6 +389,10 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-15",
+      "text": "Adam rises from 3 to 6 of 12: its [Onshape and Fusion copilot](https://adam.new/copilot) edits existing feature trees. Backflip rises from 4 to 5: it now builds parametric parts from [dimensioned 2D drawings](https://develop3d.com/cad/backflip-converse-2d-engineering-drawings-directly-into-cad/) and photos. Luxxo CAD's existing-CAD cell set to unverified until its own page documents STEP upload."
+    },
     {
       "date": "2026-12-14",
       "text": "MecAgent added at 7 of 12 points, tying Leo AI, based on [DEVELOP3D's report](https://develop3d.com/cad/mecagent-targets-complex-cad-tasks-with-gpt-6-astra-powered-v2/) and its own release notes; it models, converts STEP files and drafts drawings inside SolidWorks, with no independent test yet."
