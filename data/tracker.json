@@ -366,8 +366,9 @@
           "source": "https://luxxo.sk/ai-cad/"
         },
         "existing": {
-          "status": "unverified",
-          "note": "STEP upload worked in our hands-on test, but luxxo.sk no longer documents it, so it is not counted until it does"
+          "status": "partial",
+          "note": "Uploaded STEP files get a dimensioned drawing and a measured report, but the AI does not edit them",
+          "source": "https://luxxo.sk/ai-cad/"
         },
         "consistent": {
           "status": "untested"
@@ -391,7 +392,7 @@
   "changes": [
     {
       "date": "2026-12-15",
-      "text": "Adam rises from 3 to 6 of 12: its [Onshape and Fusion copilot](https://adam.new/copilot) edits existing feature trees. Backflip rises from 4 to 5: it now builds parametric parts from [dimensioned 2D drawings](https://develop3d.com/cad/backflip-converse-2d-engineering-drawings-directly-into-cad/) and photos. Luxxo CAD's existing-CAD cell set to unverified until its own page documents STEP upload."
+      "text": "Adam rises from 3 to 6 of 12: its [Onshape and Fusion copilot](https://adam.new/copilot) edits existing feature trees. Backflip rises from 4 to 5: it now builds parametric parts from [dimensioned 2D drawings](https://develop3d.com/cad/backflip-converse-2d-engineering-drawings-directly-into-cad/) and photos."
     },
     {
       "date": "2026-12-14",
