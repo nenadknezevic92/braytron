@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-21",
   "capabilities": [
     {
       "id": "create",
@@ -200,41 +200,10 @@
       }
     },
     {
-      "slug": "draftaid",
-      "name": "DraftAid",
-      "url": "https://draftaid.io",
-      "summary": "Does one job: production drawings from existing 3D models, with your company templates, exported as DWG, DXF, IDW or PDF. The drawing piece of the puzzle.",
-      "cells": {
-        "create": {
-          "status": "no",
-          "note": "Needs an existing 3D model"
-        },
-        "tree": {
-          "status": "no"
-        },
-        "assembly": {
-          "status": "no"
-        },
-        "drawings": {
-          "status": "yes",
-          "note": "Batch 2D drawings from 3D, DWG, DXF or PDF",
-          "source": "https://draftaid.io/product/"
-        },
-        "existing": {
-          "status": "partial",
-          "note": "Works on your existing 3D models, for drawings only",
-          "source": "https://draftaid.io/product/"
-        },
-        "consistent": {
-          "status": "untested"
-        }
-      }
-    },
-    {
       "slug": "solidcraft",
       "name": "SolidCraft",
       "url": "https://github.com/tangency-labs/solidcraft",
-      "summary": "Open-source parametric CAD that AI agents drive through an MCP server, with a real feature timeline and assemblies; drawings are not in the app yet.",
+      "summary": "Open-source parametric CAD that AI agents drive through an MCP server, with a real feature timeline, assemblies with joints and, since November, 2D drawing sheets that are still maturing.",
       "cells": {
         "create": {
           "status": "partial",
@@ -248,12 +217,12 @@
         },
         "assembly": {
           "status": "partial",
-          "note": "Components, joints and motion studies work; placement rules and linked sub-assemblies still in progress",
-          "source": "https://github.com/tangency-labs/solidcraft/blob/main/ROADMAP.md"
+          "note": "Joints, motion studies and linked component files work; an AI agent has to place and joint the parts, and we found no independent test",
+          "source": "https://solidcraft.tools/solidcraft-assemblies"
         },
         "drawings": {
-          "status": "planned",
-          "note": "Drawings milestone in progress (3 of 21 pieces as of 25 October); only current-view DXF export today",
+          "status": "partial",
+          "note": "Sheets with projected and section views, dimensions and title blocks, exported as PDF or DXF; arrived as an off-by-default preview in November and still changing fast",
           "source": "https://github.com/tangency-labs/solidcraft/blob/main/ROADMAP.md"
         },
         "existing": {
@@ -284,8 +253,8 @@
         },
         "assembly": {
           "status": "partial",
-          "note": "Generates multi-part assemblies; mates and constraints are not documented",
-          "source": "https://www.getleo.ai/faq"
+          "note": "Generates multi-part assemblies from a prompt; as of March 2026 the mates still had to be closed by hand",
+          "source": "https://www.engineering.com/leo-ai-can-now-generate-full-cad-assemblies/"
         },
         "drawings": {
           "status": "yes",
@@ -306,7 +275,7 @@
       "slug": "mecagent",
       "name": "MecAgent",
       "url": "https://mecagent.com",
-      "summary": "An AI agent that works inside an open SolidWorks or Inventor session, modelling parts, converting STEP files to features and drafting drawings; vendor claims, no independent test yet.",
+      "summary": "An AI agent that works inside an open SolidWorks, Inventor or NX session, modelling parts, converting STEP files to features and drafting drawings; vendor claims, no independent test yet.",
       "cells": {
         "create": {
           "status": "partial",
@@ -332,6 +301,42 @@
           "status": "partial",
           "note": "Works in the open file and converts STEP to SLDPRT with a reconstructed feature tree; no independent test of conversion quality",
           "source": "https://develop3d.com/cad/mecagent-targets-complex-cad-tasks-with-gpt-6-astra-powered-v2/"
+        },
+        "consistent": {
+          "status": "untested"
+        }
+      }
+    },
+    {
+      "slug": "solidworks-ai",
+      "name": "SOLIDWORKS AI (LEO)",
+      "url": "https://www.solidworks.com",
+      "summary": "Dassault's own assistants inside SOLIDWORKS: LEO drafts drawings and rebuilds simple STEP files as native features, but does not design a part from a prompt. Not related to Leo AI.",
+      "cells": {
+        "create": {
+          "status": "no",
+          "note": "Not a one-prompt design tool; works on models you already have",
+          "source": "https://www.goengineer.com/blog/ai-in-solidworks"
+        },
+        "tree": {
+          "status": "yes",
+          "note": "Results land in the native feature tree; creates patterns, equations and global variables from plain language",
+          "source": "https://www.goengineer.com/blog/whats-new-solidworks-2027-ai"
+        },
+        "assembly": {
+          "status": "partial",
+          "note": "Builds and reorganises assembly structures and exploded views; does not create mates",
+          "source": "https://www.goengineer.com/blog/whats-new-solidworks-2027-ai"
+        },
+        "drawings": {
+          "status": "yes",
+          "note": "Drafts editable drawings from a description, with hole tables, flat patterns and multi-sheet layouts; vendor-documented, not independently tested",
+          "source": "https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-ai-r2027x-ga/"
+        },
+        "existing": {
+          "status": "partial",
+          "note": "Rebuilds single-body STEP and IGES files as editable parts; simple solids work best",
+          "source": "https://www.goengineer.com/blog/ai-in-solidworks"
         },
         "consistent": {
           "status": "untested"
@@ -390,6 +395,14 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-21",
+      "text": "SOLIDWORKS AI (LEO) added at 6 of 12 points after its [2027 release](https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-ai-r2027x-ga/) reached general availability; DraftAid, the lowest-scoring ranked contender at 3 points, leaves to keep the list at eight."
+    },
+    {
+      "date": "2026-12-21",
+      "text": "SolidCraft rises from 5 to 6 of 12: 2D drawings moved from Planned to Partly now that [drawing sheets](https://github.com/tangency-labs/solidcraft/blob/main/ROADMAP.md) have shipped."
+    },
     {
       "date": "2026-12-15",
       "text": "Adam rises from 3 to 6 of 12: its [Onshape and Fusion copilot](https://adam.new/copilot) edits existing feature trees. Backflip rises from 4 to 5: it now builds parametric parts from [dimensioned 2D drawings](https://develop3d.com/cad/backflip-converse-2d-engineering-drawings-directly-into-cad/) and photos."

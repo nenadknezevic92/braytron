@@ -17,7 +17,7 @@ Most AutoCAD work is not modelling. It is producing and maintaining 2D drawings 
 
 ## Where AI stands on each
 
-**Drawings** are the most advanced area. Tools such as DraftAid and Autodesk's own drawing automation in Fusion generate views, dimensions and annotations from a 3D model. The catch: they need a 3D model first, which most AutoCAD-only workflows don't have.
+**Drawings** are the most advanced area. Tools such as DraftAid, Autodesk's own drawing automation in Fusion and LEO in SOLIDWORKS generate views, dimensions and annotations from a 3D model. The catch: they need a 3D model first, which most AutoCAD-only workflows don't have.
 
 **Existing work** is partly covered. Drawing tools work on your existing 3D models, and scan-to-CAD tools such as Backflip rebuild old parts from scans. Editing an existing 2D DWG by instruction is still limited to simple commands.
 

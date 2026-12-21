@@ -4,7 +4,7 @@ description: What a Creo user needs from an AI replacement, which tools come clo
 focus: create, tree, assembly, drawings, existing, consistent
 ---
 
-Short answer: not yet, but this is where the race is most interesting. AI tools can now create real parametric solids, not just meshes, and several now keep an editable feature tree. What they still lack is everything around the single part.
+Short answer: not yet, but this is where the race is most interesting. AI tools can now create real parametric solids, not just meshes, and several now keep an editable feature tree. What they still lack is a reliable way through everything around the single part.
 
 ## What replacing Creo really means
 
@@ -21,11 +21,13 @@ Creo is used to design products that get manufactured: parametric parts, large a
 
 **Zoo** is the closest proven option. Its Text-to-CAD and Zookeeper agent produce parametric B-rep parts with a full feature tree, written as code you can edit. Assemblies exist but reliable mates are still on its roadmap, and converting existing Creo files is offered to enterprise pilots rather than to everyone.
 
-**Leo AI** plugs into Creo, SolidWorks, Inventor and Onshape. Its own documentation says it builds native parts with a feature tree, assemblies and dimensioned drawings, which ties it for the highest score on our tracker with MecAgent, a similar agent for SolidWorks and Inventor, but no independent test has confirmed either yet.
+**Leo AI** plugs into Creo, SolidWorks, Inventor and Onshape. Its own documentation says it builds native parts with a feature tree, assemblies and dimensioned drawings, which ties it for the highest score on our tracker with MecAgent, a similar agent for SolidWorks, Inventor and NX, but no independent test has confirmed either yet.
 
 **Adam** creates parametric concept parts quickly and lets you edit them, but has not shown assemblies or drawings.
 
 **Fusion's AI features** sit inside a complete parametric CAD system and already automate drawings. Since October, Auto Timeline also rebuilds simple features on imported parts. That shows how the incumbents can catch up: the AI does not have to replace the CAD system if it becomes the CAD system.
+
+**SOLIDWORKS AI (LEO)** takes the same route. It drafts drawings from a description and tries to rebuild simple STEP files as editable features, but it does not design a part from a prompt or create mates.
 
 ## What PTC is doing inside Creo
 
