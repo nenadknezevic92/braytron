@@ -19,7 +19,7 @@ Do not edit `data/benchmark.json`. Benchmark results are entered only from tests
 The tracker must stay consistent and current. Every week, actively look for an AI tool that is not yet in `data/tracker.json` and could beat the contenders already listed:
 - Search for new launches and releases: "text to CAD", "AI CAD", "AI CAD agent", "AI parametric CAD", "AI engineering drawings", "AI mechanical design", "Creo AI", "AutoCAD AI", "SolidWorks AI", plus trade press (engineering.com, develop3d, Design News, 3dprint.com, TCT) and Product Hunt / Hacker News for the past 7 days.
 - For each serious candidate, score it on the six capabilities with the same rules and sources as everyone else.
-- Add it if its score is at least as high as the lowest-scoring ranked contender and it has at least one `yes` backed by a source you opened. Give it a unique lowercase `slug`, a one-sentence `summary`, and add a `changes` entry.
+- Add it if its score is at least as high as the lowest-scoring ranked contender and it has at least one `yes` backed by a source you opened. Give it a unique lowercase `slug`, a `seoTitle` (at most 55 characters, product name first), a one-sentence `summary`, and add a `changes` entry.
 - Keep at most 8 ranked contenders. If adding one goes over 8, remove the lowest-scoring ranked contender and say so in the `changes` entry. Then add its old page to `data/redirects.json` (`"/contenders/<slug>/": "/ai-alternative-to-creo/"` or another fitting page) so outside links keep working, and replace any `/contenders/<slug>/` links in older posts.
 - If a listed contender ships something new, update its cells the same way.
 - If you found nothing better this week, change nothing in the tracker and say so in your final summary.
@@ -32,11 +32,12 @@ Luxxo CAD has `"unranked": true` and `"publisher": true`. It is always shown las
 2. Research news from roughly the last 7 days with web search. Start with the tracker: search each contender in `data/tracker.json` for new releases, plus searches for new AI CAD tools, "text to CAD", "AI CAD agent", "AI drawing generation", "AI Creo", "AI AutoCAD", PTC Creo AI Assistant and Autodesk Assistant updates. Then cover the wider areas (scan-to-CAD, AI CAM, simulation, additive) only if the tracker had no news. Prefer original sources: company announcements, trade press (engineering.com, develop3d, 3dprint.com, Design News, MMS, All3DP, TCT, VoxelMatters), research papers.
 3. Prefer an angle that moves the tracker: a contender shipping a capability, a new serious contender, or Creo/AutoCAD adding AI that models for you. Otherwise pick ONE angle worth reading: a significant launch, a clear trend across several announcements, or a practical comparison. If nothing new and significant happened, write a practical how-to or comparison about tools on the shortlist instead. Never invent news.
 4. Write the article (700 to 1,100 words). End it with a short "What this means in practice" section written for a working engineer. Link to the contender pages (`/contenders/<slug>/`) and to `/ai-alternative-to-creo/` or `/ai-alternative-to-autocad/` where relevant. If the benchmark page has results relevant to the topic, link to `/benchmark/`.
-   Keep `content/pages/ai-alternative-to-creo.md` and `ai-alternative-to-autocad.md` current: when the tracker changes in a way that makes a sentence there wrong, fix that sentence. Format:
+   Keep `content/pages/ai-alternative-to-creo.md`, `ai-alternative-to-autocad.md` and `best-ai-cad-tools.md` current: when the tracker changes in a way that makes a sentence there wrong, fix that sentence. Format:
 
 ```
 ---
 title: Clear, specific headline, sentence case
+seoTitle: Short title for Google, at most 55 characters, starting with the product or topic people search for
 description: One or two sentences, under 160 characters, stating what the reader learns.
 date: YYYY-MM-DD   (today's date)
 tags: two to four topics, comma separated

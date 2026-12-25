@@ -1,5 +1,6 @@
 ---
 title: MecAgent joins the tracker, Siemens puts agents in NX, and a new benchmark shows where AI CAD breaks
+seoTitle: MecAgent, Siemens NX AI agents and CADAgentBench
 description: MecAgent enters our tracker at 7 points, what Siemens Designcenter 2612 adds, and what CADAgentBench says about dense drawings.
 date: 2026-12-14
 tags: MecAgent, Siemens NX, benchmarks, tracker update

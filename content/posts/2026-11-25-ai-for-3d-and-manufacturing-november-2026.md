@@ -1,5 +1,6 @@
 ---
 title: AI for 3D and manufacturing: where things stand in November 2026
+seoTitle: AI for CAD, CAM and 3D scanning, November 2026
 description: CAM agents arrive, scan-to-CAD gets serious, and text-to-CAD is still a concept tool. A practical look at what engineers can use today.
 date: 2026-11-25
 tags: CAM, scan to CAD, text to CAD, simulation

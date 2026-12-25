@@ -1,5 +1,6 @@
 ---
 title: SOLIDWORKS' own AI joins the tracker, and a bike shows the limits of text-to-CAD
+seoTitle: SOLIDWORKS AI (LEO) scored, LexiCAD and HappyCAD
 description: LEO in SOLIDWORKS 2027 drafts drawings but won't design a part. New tools LexiCAD, HappyCAD and Bezier will, with visible limits.
 date: 2026-12-21
 tags: SOLIDWORKS, text to CAD, SolidCraft, tracker update

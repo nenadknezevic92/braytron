@@ -1,5 +1,6 @@
 ---
 title: AI agents that drive a real CAD kernel: what SolidCraft and MCP change for engineers
+seoTitle: SolidCraft and MCP: AI agents for parametric CAD
 description: Open-source SolidCraft lets AI agents build parametric parts through MCP. How this route differs from text-to-CAD, and how to test it.
 date: 2026-11-26
 tags: AI CAD agents, MCP, parametric CAD, open source

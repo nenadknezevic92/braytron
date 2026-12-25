@@ -1,5 +1,6 @@
 ---
 title: Getting a feature tree back from old STEP files: Fusion Auto Timeline, Backflip and SolidCraft compared
+seoTitle: STEP to feature tree: Fusion, Backflip, SolidCraft
 description: Fusion can now rebuild features on imported parts. How it compares with Backflip and SolidCraft, and what to test before you rely on it.
 date: 2026-11-30
 tags: existing CAD, STEP import, Autodesk Fusion, tracker update
