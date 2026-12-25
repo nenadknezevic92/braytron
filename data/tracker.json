@@ -68,6 +68,7 @@
     {
       "slug": "zoo",
       "name": "Zoo (Design Studio + Zookeeper)",
+      "seoTitle": "Zoo Text-to-CAD: features, limits and score",
       "url": "https://zoo.dev",
       "summary": "The most complete AI-first CAD today: text to parametric B-rep parts written as KCL code, with a feature tree you can edit.",
       "cells": {
@@ -102,6 +103,7 @@
     {
       "slug": "backflip-ai",
       "name": "Backflip AI",
+      "seoTitle": "Backflip AI scan to CAD: features, limits, score",
       "url": "https://www.backflip.ai",
       "summary": "Turns scans, STL meshes, photos and dimensioned 2D drawings into parametric CAD with a feature tree. Strong on existing parts, not a design tool from a text description.",
       "cells": {
@@ -134,6 +136,7 @@
     {
       "slug": "autodesk-fusion-ai",
       "name": "Autodesk Fusion AI",
+      "seoTitle": "Autodesk Fusion AI: what it can and can't do",
       "url": "https://www.autodesk.com/products/fusion-360/overview",
       "summary": "AI features inside a full parametric CAD system. Already automates drawings and now rebuilds feature history on imported parts; text to CAD is useful for concepts.",
       "cells": {
@@ -170,6 +173,7 @@
     {
       "slug": "adam",
       "name": "Adam",
+      "seoTitle": "Adam AI CAD copilot: features, limits and score",
       "url": "https://adam.new",
       "summary": "AI copilot inside Onshape and Fusion that reads your existing feature tree and edits it from prompts; also generates new parts from text.",
       "cells": {
@@ -202,6 +206,7 @@
     {
       "slug": "solidcraft",
       "name": "SolidCraft",
+      "seoTitle": "SolidCraft open-source AI CAD: features and limits",
       "url": "https://github.com/tangency-labs/solidcraft",
       "summary": "Open-source parametric CAD that AI agents drive through an MCP server, with a real feature timeline, assemblies with joints and, since November, 2D drawing sheets that are still maturing.",
       "cells": {
@@ -238,6 +243,7 @@
     {
       "slug": "leo-ai",
       "name": "Leo AI",
+      "seoTitle": "Leo AI for SolidWorks and Creo: features, limits",
       "url": "https://www.getleo.ai",
       "summary": "An AI assistant that plugs into SolidWorks, Creo, Inventor and Onshape and, by its own documentation, builds parts, assemblies and drawings natively there; no independent test yet.",
       "cells": {
@@ -274,6 +280,7 @@
     {
       "slug": "mecagent",
       "name": "MecAgent",
+      "seoTitle": "MecAgent for SolidWorks: features, limits, score",
       "url": "https://mecagent.com",
       "summary": "An AI agent that works inside an open SolidWorks, Inventor or NX session, modelling parts, converting STEP files to features and drafting drawings; vendor claims, no independent test yet.",
       "cells": {
@@ -310,6 +317,7 @@
     {
       "slug": "solidworks-ai",
       "name": "SOLIDWORKS AI (LEO)",
+      "seoTitle": "SOLIDWORKS AI (LEO): what it can and can't do",
       "url": "https://www.solidworks.com",
       "summary": "Dassault's own assistants inside SOLIDWORKS: LEO drafts drawings and rebuilds simple STEP files as native features, but does not design a part from a prompt. Not related to Leo AI.",
       "cells": {

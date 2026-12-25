@@ -1,5 +1,6 @@
 ---
 title: Is there an AI alternative to Creo yet?
+seoTitle: AI alternatives to Creo: tools compared and scored
 description: What a Creo user needs from an AI replacement, which tools come closest today, and how far they still have to go. Updated weekly.
 focus: create, tree, assembly, drawings, existing, consistent
 ---
@@ -23,7 +24,7 @@ Creo is used to design products that get manufactured: parametric parts, large a
 
 **Leo AI** plugs into Creo, SolidWorks, Inventor and Onshape. Its own documentation says it builds native parts with a feature tree, assemblies and dimensioned drawings, which ties it for the highest score on our tracker with MecAgent, a similar agent for SolidWorks, Inventor and NX, but no independent test has confirmed either yet.
 
-**Adam** creates parametric concept parts quickly and lets you edit them, but has not shown assemblies or drawings.
+**Adam** creates parametric concept parts quickly, and its copilot edits existing feature trees in Onshape and Fusion. It has not shown assemblies or drawings.
 
 **Fusion's AI features** sit inside a complete parametric CAD system and already automate drawings. Since October, Auto Timeline also rebuilds simple features on imported parts. That shows how the incumbents can catch up: the AI does not have to replace the CAD system if it becomes the CAD system.
 
@@ -35,4 +36,4 @@ Creo 13, released in June 2026, added the Creo AI Assistant: a chat that gives b
 
 ## What to use today
 
-Use text-to-CAD for concept parts and simple components, then finish them in Creo. Test any AI tool on a part you know well, with exact dimensions, before trusting it. The contender that first scores well on feature tree, assemblies and drawings together is the one to watch, and the tracker below follows exactly that.
+Use text-to-CAD for concept parts and simple components, then finish them in Creo. Our comparison of the [best AI CAD tools](/best-ai-cad-tools/) shows which one fits which task. Test any AI tool on a part you know well, with exact dimensions, before trusting it. The contender that first scores well on feature tree, assemblies and drawings together is the one to watch, and the tracker below follows exactly that.

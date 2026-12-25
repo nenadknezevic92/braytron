@@ -19,6 +19,8 @@ const DIST = path.join(ROOT, 'dist');
 const POSTS_DIR = path.join(ROOT, 'content', 'posts');
 const READINESS = { 1: 'Early', 2: 'Usable', 3: 'Proven' };
 
+const TITLE_MAX = 55; // search title length before the ' | Braytron' suffix; longer ones get cut in Google
+
 const errors = [];
 const fail = (msg) => errors.push(msg);
 
@@ -78,6 +80,18 @@ function markdown(src) {
   return out.join('\n');
 }
 
+// Optional shorter title for Google and the browser tab; the on-page headline stays as it is.
+function checkSeoTitle(where, t) {
+  if (t && t.length > TITLE_MAX) fail(`${where}: seoTitle is ${t.length} characters, maximum is ${TITLE_MAX}`);
+}
+
+// ---------- structured data ----------
+const ORG = { '@type': 'Organization', name: SITE.publisher, url: SITE.publisherUrl };
+const breadcrumbs = (trail) => ({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: trail.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.url + url }))
+});
+
 // ---------- load content ----------
 function loadPosts() {
   const files = fs.readdirSync(POSTS_DIR).filter(f => f.endsWith('.md'));
@@ -97,6 +111,7 @@ function loadPosts() {
     if (meta.description && meta.description.length > 170) fail(`${file}: description over 170 characters`);
     const slug = file.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '');
     if (!/^[a-z0-9-]+$/.test(slug)) fail(`${file}: file name must be lowercase letters, digits and dashes`);
+    checkSeoTitle(file, meta.seoTitle);
     if (slugs.has(slug)) fail(`${file}: duplicate slug "${slug}"`);
     slugs.add(slug);
     const body = m[2].trim();
@@ -144,6 +159,7 @@ function loadTracker() {
     if (!/^[a-z0-9-]+$/.test(c.slug || '')) fail(`tracker.json ${c.name}: needs a lowercase "slug"`);
     if (seen.has(c.slug)) fail(`tracker.json: duplicate slug ${c.slug}`);
     seen.add(c.slug);
+    checkSeoTitle(`tracker.json ${c.name}`, c.seoTitle);
     for (const id of caps) {
       const cell = c.cells[id];
       if (!cell) fail(`tracker.json ${c.name}: missing capability "${id}"`);
@@ -209,6 +225,7 @@ function loadPages(tracker) {
     const focus = (meta.focus || '').split(',').map(x => x.trim()).filter(Boolean);
     focus.forEach(f => { if (!ids.has(f)) fail(`pages/${file}: unknown focus "${f}"`); });
     const slug = file.replace(/\.md$/, '');
+    checkSeoTitle(`pages/${file}`, meta.seoTitle);
     return { ...meta, focus, slug, url: `/${slug}/`, html: markdown(m[2].trim()) };
   }).filter(Boolean);
 }
@@ -221,8 +238,8 @@ function changeList(changes, n) {
 let SHOW_BENCHMARK = false;
 
 // ---------- templates ----------
-function layout({ title, description, canonical, body, jsonld, type = 'website', current = '', noindex = false }) {
-  const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
+function layout({ title, seoTitle, description, canonical, body, jsonld, type = 'website', current = '', noindex = false }) {
+  const fullTitle = title ? `${seoTitle || title} | ${SITE.name}` : `${SITE.tagline} | ${SITE.name}`;
   const navItems = [['/', 'Tracker', 'home'], ['/ai-alternative-to-creo/', 'vs Creo', 'creo'], ['/ai-alternative-to-autocad/', 'vs AutoCAD', 'autocad'], ['/news/', 'News', 'news']];
   if (SHOW_BENCHMARK) navItems.push(['/benchmark/', 'Benchmark', 'benchmark']);
   navItems.push(['/about/', 'About', 'about']);
@@ -267,6 +284,7 @@ ${body}
 <footer class="foot">
   <p>Braytron tracks which AI will be the first to replace Creo and AutoCAD, updated every week.</p>
   <p>Published by <a href="${SITE.publisherUrl}">${SITE.publisher}</a>, Bratislava. Makers of <a href="https://luxxo.sk/ai-cad/">Luxxo CAD</a>.</p>
+  <p><a href="/best-ai-cad-tools/">Best AI CAD tools compared</a> · <a href="/ai-alternative-to-creo/">AI alternatives to Creo</a> · <a href="/ai-alternative-to-autocad/">AI alternatives to AutoCAD</a></p>
   <p><a href="/feed.xml">RSS feed</a> · <a href="/about/">How we rate tools</a></p>
 </footer>
 </body>
@@ -377,7 +395,7 @@ function build() {
   const home = `
 <section class="hero">
   <h1>Which AI will replace Creo and AutoCAD first?</h1>
-  <p class="lede">We test every serious contender against the six things a real CAD replacement has to do, and update the scores every week.</p>
+  <p class="lede">We compare the leading AI CAD tools on the six things a real CAD replacement has to do, link every score to its source, and check for changes every week.</p>
 </section>
 <section class="tracker" id="tracker" aria-labelledby="h-tracker">
   <div class="verdict">
@@ -387,7 +405,7 @@ function build() {
   ${trackerTable(tracker)}
   <p class="legend">Scoring: Yes = 2 points, Partly = 1, everything else 0. Every Yes and Partly links to its source. Consistency is only scored from our own <a href="/about/#tracker">hands-on tests</a>. Luxxo CAD is made by Braytron's publisher, so it is listed with what it can do but is never ranked.</p>
   ${tracker.changes.length ? `<div class="recent"><h3>Latest tracker changes</h3>${changeList(tracker.changes, 3)}</div>` : ''}
-  <p class="deep">Read the full breakdown for <a href="/ai-alternative-to-creo/">Creo users</a> and <a href="/ai-alternative-to-autocad/">AutoCAD users</a>.</p>
+  <p class="deep">Read the full breakdown for <a href="/ai-alternative-to-creo/">Creo users</a> and <a href="/ai-alternative-to-autocad/">AutoCAD users</a>, or see the <a href="/best-ai-cad-tools/">best AI CAD tool for each task</a>.</p>
   <dl class="caps">${tracker.capabilities.map(c => `<div><dt>${esc(c.name)}</dt><dd>${esc(c.why)}</dd></div>`).join('')}</dl>
 </section>
 <section class="incumbents" aria-labelledby="h-inc">
@@ -417,21 +435,24 @@ ${latest ? `
     title: '', description: SITE.description, canonical: '/', body: home, current: 'home',
     jsonld: [
       { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url, description: SITE.description, publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.publisherUrl } },
-      { '@context': 'https://schema.org', '@type': 'ItemList', name: 'AI contenders to replace Creo and AutoCAD', itemListElement: tracker.ranked.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: t.url })) }
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: 'AI contenders to replace Creo and AutoCAD', itemListElement: tracker.ranked.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `${SITE.url}/contenders/${t.slug}/` })) }
     ]
   }));
 
   write('news/index.html', layout({
-    title: 'News', description: 'News and analysis on AI tools for 3D modelling, CAD, scanning, CAM and simulation.', canonical: '/news/', current: 'news',
-    body: `<section class="archive"><h1>News</h1>${postList(posts)}</section>`
+    title: 'News', seoTitle: 'AI CAD news for engineers, updated weekly', description: 'Weekly AI CAD news for engineers: new text-to-CAD tools, CAD agents, AI drawings, and what changes in Creo, AutoCAD, SolidWorks and Fusion.', canonical: '/news/', current: 'news',
+    body: `<section class="archive"><h1>AI CAD news</h1>${postList(posts)}</section>`
   }));
 
   for (const p of posts) {
     const idx = posts.indexOf(p);
     const newer = posts[idx - 1], older = posts[idx + 1];
     write(`news/${p.slug}/index.html`, layout({
-      title: p.title, description: p.description, canonical: p.url, type: 'article', current: 'news',
-      jsonld: { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, mainEntityOfPage: SITE.url + p.url, author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.publisherUrl }, keywords: p.tags.join(', ') },
+      title: p.title, seoTitle: p.seoTitle, description: p.description, canonical: p.url, type: 'article', current: 'news',
+      jsonld: [
+        { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, image: `${SITE.url}/og.png`, datePublished: p.date, dateModified: p.date, mainEntityOfPage: SITE.url + p.url, author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: ORG, keywords: p.tags.join(', ') },
+        breadcrumbs([['Braytron', '/'], ['News', '/news/'], [p.title, p.url]])
+      ],
       body: `
 <article class="post">
   <header>
@@ -482,8 +503,11 @@ ${latest ? `
   for (const pg of pages) {
     const key = pg.slug.includes('creo') ? 'creo' : pg.slug.includes('autocad') ? 'autocad' : '';
     write(`${pg.slug}/index.html`, layout({
-      title: pg.title, description: pg.description, canonical: pg.url, type: 'article', current: key,
-      jsonld: { '@context': 'https://schema.org', '@type': 'Article', headline: pg.title, description: pg.description, dateModified: tracker.updated, mainEntityOfPage: SITE.url + pg.url, publisher: { '@type': 'Organization', name: SITE.publisher, url: SITE.publisherUrl } },
+      title: pg.title, seoTitle: pg.seoTitle, description: pg.description, canonical: pg.url, type: 'article', current: key,
+      jsonld: [
+        { '@context': 'https://schema.org', '@type': 'Article', headline: pg.title, description: pg.description, image: `${SITE.url}/og.png`, dateModified: tracker.updated, mainEntityOfPage: SITE.url + pg.url, author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: ORG },
+        breadcrumbs([['Braytron', '/'], [pg.title, pg.url]])
+      ],
       body: `
 <article class="post">
   <header>
@@ -496,17 +520,21 @@ ${latest ? `
 <section class="tracker" aria-labelledby="h-sub">
   <h2 id="h-sub" class="section-title">How the contenders score on what matters here</h2>
   ${trackerTable(tracker, pg.focus)}
-  <p class="legend">Scores count only the capabilities above. See the <a href="/#tracker">full tracker</a> for all six.</p>
+  <p class="legend">${pg.focus.length < tracker.capabilities.length ? 'Scores count only the capabilities above. See the <a href="/#tracker">full tracker</a> for all six.' : 'Yes = 2 points, Partly = 1, everything else 0. See <a href="/about/#tracker">how the tracker scores</a>.'}</p>
 </section>`
     }));
   }
 
   tracker.candidates.forEach((c, rank) => {
-    const others = tracker.ranked.filter(o => o !== c).slice(0, 3);
+    const others = tracker.ranked.filter(o => o !== c);
+    const mentions = posts.filter(p => p.html.includes(`href="/contenders/${c.slug}/"`)).slice(0, 5);
     write(`contenders/${c.slug}/index.html`, layout({
-      title: `${c.name}: can it replace Creo or AutoCAD?`, canonical: `/contenders/${c.slug}/`, current: 'home',
+      title: `${c.name}: can it replace Creo or AutoCAD?`, seoTitle: c.seoTitle, canonical: `/contenders/${c.slug}/`, current: 'home',
       description: (c.unranked ? `${c.name} in our AI CAD replacement tracker: what it can and cannot do yet, with sources. Listed, not ranked.` : `${c.name} scores ${c.points} of ${tracker.max} in our AI CAD replacement tracker. What it can and cannot do yet, with sources.`).slice(0, 165),
-      jsonld: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: c.name, url: c.url, applicationCategory: 'DesignApplication', description: c.summary },
+      jsonld: [
+        { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: c.name, url: c.url, applicationCategory: 'DesignApplication', description: c.summary },
+        breadcrumbs([['Braytron', '/'], [c.name, `/contenders/${c.slug}/`]])
+      ],
       body: `
 <article class="post contender">
   <header>
@@ -525,7 +553,8 @@ ${latest ? `
     </li>`; }).join('')}
   </ul>
   <p class="visit"><a href="${esc(c.url)}"${c.publisher ? '' : ' rel="noopener"'}>Visit ${esc(c.name)}</a></p>
-  <nav class="also" aria-label="Other contenders"><h2>Compare with</h2><ul>${others.map(o => `<li><a href="/contenders/${o.slug}/">${esc(o.name)}</a> <span>${o.points}/${tracker.max}</span></li>`).join('')}</ul></nav>
+  ${mentions.length ? `<nav class="also" aria-label="Articles about ${esc(c.name)}"><h2>${esc(c.name)} in our news</h2><ul>${mentions.map(p => `<li><a href="${p.url}">${esc(p.title)}</a></li>`).join('')}</ul></nav>` : ''}
+  <nav class="also" aria-label="Other contenders"><h2>Compare with</h2><ul>${others.map(o => `<li><a href="/contenders/${o.slug}/">${esc(o.name)}</a> <span>${o.points}/${tracker.max}</span></li>`).join('')}</ul><p><a href="/best-ai-cad-tools/">Best AI CAD tools compared by task</a></p></nav>
 </article>`
     }));
   });

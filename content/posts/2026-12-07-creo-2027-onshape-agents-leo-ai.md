@@ -1,5 +1,6 @@
 ---
 title: Creo 2027 places your bolts, Onshape gets agents, and Leo AI joins the tracker
+seoTitle: Creo 2027 AI Assistant, Onshape agents and Leo AI
 description: What PTC announced at PTC NEXT for Creo and Onshape, what still doesn't exist, and why Leo AI enters our tracker at 7 points.
 date: 2026-12-07
 tags: PTC Creo, Onshape, Leo AI, tracker update
