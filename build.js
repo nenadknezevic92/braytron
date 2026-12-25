@@ -530,6 +530,14 @@ ${latest ? `
     }));
   });
 
+  // Redirects for retired URLs (e.g. contenders that left the tracker)
+  const redirects = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'redirects.json'), 'utf8')).redirects || {};
+  for (const [from, to] of Object.entries(redirects)) {
+    if (!/^\/[a-z0-9/-]*\/$/.test(from) || !/^\/[a-z0-9/#-]*$/.test(to)) { console.error(`redirects.json: bad path ${from} -> ${to}`); process.exit(1); }
+    if (tracker.candidates.some(c => `/contenders/${c.slug}/` === from)) { console.error(`redirects.json: ${from} is a live contender page`); process.exit(1); }
+    write(`${from.slice(1)}index.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE.url}${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p>This page has moved to <a href="${to}">${SITE.url}${to}</a>.</p></body></html>`);
+  }
+
   write('404.html', layout({ title: 'Page not found', description: 'This page does not exist.', canonical: '/404.html', body: `<section class="archive"><h1>Page not found</h1><p>The page may have moved. Go to the <a href="/">shortlist</a> or browse the <a href="/news/">news</a>.</p></section>` }));
 
   // RSS

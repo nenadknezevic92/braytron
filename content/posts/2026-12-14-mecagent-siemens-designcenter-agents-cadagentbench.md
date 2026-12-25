@@ -11,7 +11,7 @@ Three weeks in a row, the news has pointed the same way: the AI that matters to 
 
 [MecAgent](/contenders/mecagent/) is not new, but it has not been on our tracker until now. DEVELOP3D [covered its version 2 in October](https://develop3d.com/cad/mecagent-targets-complex-cad-tasks-with-gpt-6-astra-powered-v2/). According to that report, the agent runs in a live SolidWorks session and handles text-to-CAD, image-to-CAD, CAD-to-drawing, drawing-to-CAD and STEP-to-SLDPRT conversion "with a reconstructed feature tree". It also adds parts to assemblies, writes macros and builds exploded views and BOMs. The showcase was a radio-controlled helicopter of about 56 parts, built over several hours of unattended running. DEVELOP3D also noted a free plan with a token allowance.
 
-Since then the company's [release notes](https://mecagent.com/release) list steady updates: native Autodesk Inventor support in version 2.15 on 17 November, faster CAD-to-drawing jobs in 2.14, better reading of detail views on PDF drawings in 2.16, and adjustable effort levels in 2.17 on 23 November. There have been no new releases since then.
+Since then the company's [release notes](https://mecagent.com/release) list steady updates: native Autodesk Inventor support in version 2.15 on 17 November, faster CAD-to-drawing jobs in 2.14, better reading of detail views on PDF drawings in 2.16, adjustable effort levels in 2.17 on 23 November, and background tasks in Inventor in 2.18 on 1 December. (Corrected on 25 December: an earlier version of this article said there had been no release after 23 November.)
 
 Scored with the same rules as everyone else:
 

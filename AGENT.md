@@ -20,7 +20,7 @@ The tracker must stay consistent and current. Every week, actively look for an A
 - Search for new launches and releases: "text to CAD", "AI CAD", "AI CAD agent", "AI parametric CAD", "AI engineering drawings", "AI mechanical design", "Creo AI", "AutoCAD AI", "SolidWorks AI", plus trade press (engineering.com, develop3d, Design News, 3dprint.com, TCT) and Product Hunt / Hacker News for the past 7 days.
 - For each serious candidate, score it on the six capabilities with the same rules and sources as everyone else.
 - Add it if its score is at least as high as the lowest-scoring ranked contender and it has at least one `yes` backed by a source you opened. Give it a unique lowercase `slug`, a one-sentence `summary`, and add a `changes` entry.
-- Keep at most 8 ranked contenders. If adding one goes over 8, remove the lowest-scoring ranked contender and say so in the `changes` entry.
+- Keep at most 8 ranked contenders. If adding one goes over 8, remove the lowest-scoring ranked contender and say so in the `changes` entry. Then add its old page to `data/redirects.json` (`"/contenders/<slug>/": "/ai-alternative-to-creo/"` or another fitting page) so outside links keep working, and replace any `/contenders/<slug>/` links in older posts.
 - If a listed contender ships something new, update its cells the same way.
 - If you found nothing better this week, change nothing in the tracker and say so in your final summary.
 
