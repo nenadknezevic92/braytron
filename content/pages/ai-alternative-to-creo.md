@@ -24,6 +24,8 @@ Creo is used to design products that get manufactured: parametric parts, large a
 
 **Leo AI** plugs into Creo, SolidWorks, Inventor and Onshape. Its own documentation says it builds native parts with a feature tree, assemblies and dimensioned drawings, which ties it for the highest score on our tracker with MecAgent, a similar agent for SolidWorks, Inventor and NX, but no independent test has confirmed either yet.
 
+**HappyCAD** has the same score. It runs in the browser instead of inside your CAD system, keeps an editable history and documents GD&T drawings. It is invite-only, it passes only STEP files on to other CAD systems, and in one hands-on test its larger assembly did not hold together.
+
 **Adam** creates parametric concept parts quickly, and its copilot edits existing feature trees in Onshape and Fusion. It has not shown assemblies or drawings.
 
 **Fusion's AI features** sit inside a complete parametric CAD system and already automate drawings. Since October, Auto Timeline also rebuilds simple features on imported parts. That shows how the incumbents can catch up: the AI does not have to replace the CAD system if it becomes the CAD system.

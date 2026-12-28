@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "capabilities": [
     {
       "id": "create",
@@ -84,49 +84,18 @@
         },
         "assembly": {
           "status": "partial",
-          "note": "Assemblies shipped; reliable mates still in progress for Q4 2026",
+          "note": "Assemblies shipped; mates still in progress, now targeted for Q1 2027",
           "source": "https://zoo.dev/roadmap"
         },
         "drawings": {
-          "status": "unverified"
+          "status": "planned",
+          "note": "In progress on the roadmap, targeted for Q1 2027",
+          "source": "https://zoo.dev/roadmap"
         },
         "existing": {
           "status": "partial",
           "note": "Converts Creo, NX and SolidWorks files for enterprise pilots; STEP to editable model in progress",
           "source": "https://zoo.dev/enterprise"
-        },
-        "consistent": {
-          "status": "untested"
-        }
-      }
-    },
-    {
-      "slug": "backflip-ai",
-      "name": "Backflip AI",
-      "seoTitle": "Backflip AI scan to CAD: features, limits, score",
-      "url": "https://www.backflip.ai",
-      "summary": "Turns scans, STL meshes, photos and dimensioned 2D drawings into parametric CAD with a feature tree. Strong on existing parts, not a design tool from a text description.",
-      "cells": {
-        "create": {
-          "status": "partial",
-          "note": "Builds a parametric part from a dimensioned 2D drawing or a phone photo, but not from a text description",
-          "source": "https://develop3d.com/cad/backflip-converse-2d-engineering-drawings-directly-into-cad/"
-        },
-        "tree": {
-          "status": "yes",
-          "note": "Output has a feature tree",
-          "source": "https://www.engineering.com/backflips-back-is-the-mesh-to-cad-ai-real-this-time/"
-        },
-        "assembly": {
-          "status": "unverified"
-        },
-        "drawings": {
-          "status": "unverified"
-        },
-        "existing": {
-          "status": "yes",
-          "note": "Scans and STLs to editable CAD, Fusion and SOLIDWORKS plugins",
-          "source": "https://www.tctmagazine.com/backflip-ai-launches-ai-copilot-for-cad/"
         },
         "consistent": {
           "status": "untested"
@@ -352,6 +321,43 @@
       }
     },
     {
+      "slug": "happycad",
+      "name": "HappyCAD",
+      "seoTitle": "HappyCAD AI CAD: features, limits and score",
+      "url": "https://www.happycad.ai",
+      "summary": "Browser-based AI agent that turns descriptions into parametric parts and small assemblies with GD&T drawings; still invite-only, and most of its score rests on vendor documentation.",
+      "cells": {
+        "create": {
+          "status": "partial",
+          "note": "Builds parametric parts from text, but in a hands-on bicycle test many parts overlapped or did not connect",
+          "source": "https://www.engineering.com/a-smorgasbord-of-text-to-cad-agents-and-more-ai-for-engineers/"
+        },
+        "tree": {
+          "status": "yes",
+          "note": "Keeps the full parametric history, editable in its built-in SolidCraft editor; STEP exports lose the tree",
+          "source": "https://www.happycad.ai/en/faq"
+        },
+        "assembly": {
+          "status": "partial",
+          "note": "Checks every pair of parts for collisions and runs mechanisms through their motion; mates are not documented",
+          "source": "https://www.happycad.ai/docs/design/assemblies"
+        },
+        "drawings": {
+          "status": "yes",
+          "note": "Dimensioned DXF and PDF sheets with GD&T to ASME or ISO; vendor-documented, not independently tested",
+          "source": "https://www.happycad.ai/docs/drawings/3d-to-2d-gdt"
+        },
+        "existing": {
+          "status": "partial",
+          "note": "Adds features to imported STEP files and makes drawings of them; the original feature history is not recovered",
+          "source": "https://www.happycad.ai/docs/design/edit"
+        },
+        "consistent": {
+          "status": "untested"
+        }
+      }
+    },
+    {
       "slug": "luxxo-cad",
       "name": "Luxxo CAD",
       "url": "https://luxxo.sk/ai-cad/",
@@ -403,6 +409,14 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-28",
+      "text": "HappyCAD added at 7 of 12 points, tying Leo AI and MecAgent, based mainly on its own [documentation](https://www.happycad.ai/docs/drawings/3d-to-2d-gdt); Backflip AI, the lowest-scoring ranked contender at 5 points, leaves to keep the list at eight."
+    },
+    {
+      "date": "2026-12-28",
+      "text": "Zoo: 2D production drawings moved from Not verified to Planned, and assembly mates slipped to the first quarter of 2027, according to its [roadmap](https://zoo.dev/roadmap); the score stays at 6."
+    },
     {
       "date": "2026-12-21",
       "text": "SOLIDWORKS AI (LEO) added at 6 of 12 points after its [2027 release](https://blogs.solidworks.com/products/solidworks/whats-new-in-solidworks-ai-r2027x-ga/) reached general availability; DraftAid, the lowest-scoring ranked contender at 3 points, leaves to keep the list at eight."

@@ -14,7 +14,8 @@ Short answer: there is no single best AI CAD tool yet, because no tool does ever
 - **Work inside SolidWorks, Inventor or NX:** [MecAgent](/contenders/mecagent/) runs in your open session, builds features and drafts drawings. Its results have not been independently tested.
 - **Work inside Creo:** [Leo AI](/contenders/leo-ai/) lists Creo among the systems it plugs into. Access is by demo only.
 - **Make 2D drawings from a 3D model:** [Autodesk Fusion](/contenders/autodesk-fusion-ai/) and [SOLIDWORKS AI](/contenders/solidworks-ai/) both do this inside a CAD system many companies already pay for.
-- **Turn a scan or STL into editable CAD:** [Backflip AI](/contenders/backflip-ai/) is built for exactly this.
+- **Turn a scan or STL into editable CAD:** [Backflip AI](https://www.backflip.ai) is built for exactly this. It scores below the eight tools we rank, so it is not in the table.
+- **Go from a description to parts with drawings in the browser:** [HappyCAD](/contenders/happycad/) documents both, but it is invite-only and largely untested.
 - **Use open-source CAD with your own AI agent:** [SolidCraft](/contenders/solidcraft/) lets an agent model through its MCP server.
 
 ## Text to CAD, CAD agent or drawing tool?

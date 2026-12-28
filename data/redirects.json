@@ -1,6 +1,7 @@
 {
   "note": "Old URLs that must keep working. When a contender leaves the tracker, add its page here so outside links do not break.",
   "redirects": {
-    "/contenders/draftaid/": "/ai-alternative-to-autocad/"
+    "/contenders/draftaid/": "/ai-alternative-to-autocad/",
+    "/contenders/backflip-ai/": "/best-ai-cad-tools/"
   }
 }
